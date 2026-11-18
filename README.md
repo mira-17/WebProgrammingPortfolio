@@ -12,10 +12,10 @@ and blog + dashboard (Assignment 2, backend).
 | Part | Owner | Your files (edit only these) |
 |---|---|---|
 | Layout, setup, IKU CATS link, models & database, Dashboard | Leader | `Views/Shared/_Layout.cshtml`, `Content/Site.css`, `Models/*`, `Views/Home/AdminPanel.cshtml`, `Controllers/PostsController.cs`, `Controllers/CommentsController.cs`, `Views/Posts/*`, `Views/Comments/*` |
-| Main page | Member 2 | `Views/Home/Index.cshtml`, `Content/main.css` |
-| About page | Member 3 | `Views/Home/About.cshtml`, `Content/about.css` |
-| Contact page | Member 4 | `Views/Home/Contact.cshtml`, `Content/contact.css` |
-| Blog (recent 3, all posts, comments) | Member 5 | `Views/Home/Blog.cshtml`, `Views/Home/Blog_All.cshtml`, `Views/Home/Show_Comments.cshtml`, `Content/blog.css`, and only the BLOG part of `Controllers/HomeController.cs` |
+| Main page | Yomna | `Views/Home/Index.cshtml`, `Content/main.css` |
+| About page | Huda | `Views/Home/About.cshtml`, `Content/about.css` |
+| Contact page | Alla | `Views/Home/Contact.cshtml`, `Content/contact.css` |
+| Blog (recent 3, all posts, comments) | Rofida | `Views/Home/Blog.cshtml`, `Views/Home/Blog_All.cshtml`, `Views/Home/Show_Comments.cshtml`, `Content/blog.css`, and only the BLOG part of `Controllers/HomeController.cs` |
 
 ## Rules
 
