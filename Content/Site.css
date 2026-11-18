@@ -1,0 +1,217 @@
+﻿/* =========================================================
+   Site.css  -  SHARED LAYOUT STYLES (leader only edits this)
+   Each page has its own CSS file:
+     main.css    -> Main page     (Index.cshtml)
+     about.css   -> About page
+     contact.css -> Contact page
+     blog.css    -> Blog pages
+   ========================================================= */
+
+body {
+    margin: 8px 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    background-color: white;
+}
+
+/* ---------- HEADER ---------- */
+#header {
+    position: relative;
+    height: 120px;
+    background-image: url("../assets/images/header_background.jpg");
+    background-size: 100% 100%;
+    background-color: black;
+    text-align: center;
+}
+
+#flags {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+}
+
+.flag {
+    width: 20px;
+    height: 18px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.flag-line {
+    display: inline-block;
+    width: 2px;
+    height: 18px;
+    background-color: green;
+    vertical-align: middle;
+}
+
+#header-right {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    height: 110px;
+    width: 190px;
+}
+
+#site-title {
+    margin: 0;
+    padding-top: 22px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 40px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: white;
+    text-shadow: 3px 3px 4px gray;
+}
+
+#site-subtitle {
+    margin: 8px 0 0 0;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 19px;
+    font-weight: bold;
+    color: orange;
+}
+
+/* ---------- NAVIGATION ---------- */
+/* ---------- NAVIGATION ---------- */
+#nav {
+    float: left;
+    width: 105px;
+    margin-top: 5px;
+    padding: 4px 4px 4px 6px;
+    border: 2px solid #2a9d8f;
+    border-radius: 12px;
+    background-color: #f2f2f2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+}
+
+    #nav ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    #nav li {
+        margin: 2px 0;
+    }
+
+    #nav a {
+        color: black;
+        text-decoration: none;
+    }
+
+        #nav a span {
+            padding: 1px 5px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+
+        #nav a:hover span {
+            background-color: #555555;
+            color: white;
+            box-shadow: 1px 2px 4px #333333;
+        }
+
+        #nav a:active span {
+            background-color: #333333;
+        }
+
+.nav-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+#nav hr {
+    border: none;
+    border-top: 1px solid #bbbbbb;
+    margin: 6px 0;
+}
+/* ---------- CONTENT ---------- */
+#content {
+    margin-left: 128px;
+    margin-top: 5px;
+    padding: 15px 30px;
+    border: 2px dashed blue;
+    min-height: 120px;
+}
+
+/* ---------- FOOTER ---------- */
+#footer {
+    clear: both;
+    margin-top: 8px;
+    padding: 8px;
+    background-color: black;
+    border-radius: 20px;
+    color: red;
+    text-align: center;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn {
+    background-color: blue;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background-color 0.5s, transform 0.3s;
+}
+
+    .btn:hover {
+        background-color: green;
+        transform: scale(1.05);
+    }
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.control-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.form-control {
+    width: 100%;
+    max-width: 950px;
+    padding: 6px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input.form-control[type="datetime"] {
+    width: 150px;
+    padding: 1px;
+    border: 1px solid gray;
+    border-radius: 0;
+}
+
+.text-danger {
+    color: red;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+    table th, table td {
+        padding: 2px 6px;
+        text-align: left;
+    }
+
+dl dt {
+    margin-top: 4px;
+}
+
+dl dd {
+    margin-left: 25px;
+}
