@@ -2,5 +2,94 @@
    main.css  -  MAIN PAGE (Views/Home/Index.cshtml)
    Owner: yomna
    ========================================================= */
-body {
+/* Content/home.css  (main page only, not responsive on purpose) */
+
+/* Paste into Content/main.css */
+
+.home-content {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: #000;
+    width: 100%;
 }
+
+/* ---------- Term text (fades out and in every 2 seconds, forever) ---------- */
+.term-frame {
+    margin: 10px auto 12px auto;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 18px;
+    color: #111;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0% { 
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    } 
+}
+
+/* ---------- Panels (no border, small gap) ---------- */
+.panel {
+    margin: 0 14px 6px 14px;
+    padding: 10px 10px 12px 10px;
+    border: none;
+}
+
+    .panel p {
+        margin: 0;
+        text-align: left;
+        font-weight: normal;
+        line-height: 1.3;
+    }
+
+.panel-title {
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Overview title: left, small, not bold */
+.panel-title-left {
+    text-align: left;
+    font-size: 11px;
+    font-weight: normal;
+    margin-bottom: 16px;
+}
+
+.panel-overview {
+    background-color: #f2b6af;
+}
+
+.panel-description {
+    background-color: #b2e4ab;
+}
+
+.panel-calendar {
+    background-color: #a999d3;
+}
+
+/* ---------- Calendar ---------- */
+.panel .calendar-head {
+    margin: 0 0 10px 0;
+}
+
+.calendar-list {
+    margin: 0;
+    padding-left: 30px;
+}
+
+    .calendar-list li {
+        margin: 0 0 2px 0;
+        padding-left: 14px;
+    }
