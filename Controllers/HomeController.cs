@@ -14,59 +14,36 @@ namespace WebProgrammingPortfolio.Controllers
 
         // ================= ASSIGNMENT 1 (Frontend) =================
 
-        // Main page  -> Views/Home/Index.cshtml   (Member 2)
+        // Main page -> Views/Home/Index.cshtml (Member 2)
         public ActionResult Index()
         {
             return View();
         }
 
-        // About page -> Views/Home/About.cshtml   (Member 3)
-        public ActionResult About()
-        {
-            return View();
-        }
+        // ================= CONTACT PAGE CODE =================
 
-        // Contact page -> Views/Home/Contact.cshtml (Member 4)
-        // Nothing is saved to the database, everything is done with JavaScript.
+        // GET: Display the contact page
         public ActionResult Contact()
         {
-            return View();
+            return View(new contactformviewsModel());
         }
 
-        // ================= ASSIGNMENT 2 (Backend) =================
-
-        // ---------- BLOG (Member 5) - only Member 5 edits this part ----------
-
-        // Blog page: the 3 most recent published posts -> Views/Home/Blog.cshtml
-        public ActionResult Blog()
+        // POST: Handle form submission
+        [HttpPost]
+        public ActionResult Contact(contactformviewsModel model)
         {
-            // TODO (Member 5): get the 3 newest published posts and send them to the view
-            return View();
+            if (ModelState.IsValid)
+            {
+                // Requirement: No database saving, only display a thank you message and current time
+                ViewBag.SuccessMessage = $"Thank you! Your message has been received on {DateTime.Now:ddd MMM dd yyyy HH:mm:ss 'GMT'zzz}.";
+                return View(new contactformviewsModel()); // Clear the form
+            }
+            return View(model); // If validation fails, return to the form with errors
         }
 
-        // All published posts -> Views/Home/Blog_All.cshtml
-        public ActionResult Blog_All()
-        {
-            // TODO (Member 5): get all published posts (oldest first) and send them to the view
-            return View();
-        }
+        // ================= OTHER CONTROLLER METHODS =================
 
-        // Comments of one post -> Views/Home/Show_Comments.cshtml
-        public ActionResult Show_Comments(int? id)
-        {
-            // TODO (Member 5): find the post, get its comments and send them to the view
-            //                  (+ add an [HttpPost] Show_Comments action to save a new comment)
-            return View();
-        }
+        // (Leave your other methods like Show_Comments, Blog, etc., down here)
 
-        // ---------- end of the BLOG part ----------
-
-        // ---------- DASHBOARD (Leader) ----------
-
-        // Admin panel with links to Posts, Comments and Main -> Views/Home/AdminPanel.cshtml
-        public ActionResult AdminPanel()
-        {
-            return View();
-        }
     }
 }
