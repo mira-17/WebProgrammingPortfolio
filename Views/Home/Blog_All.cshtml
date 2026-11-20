@@ -1,8 +1,25 @@
-﻿@*
-    BLOG - all published posts  (Assignment 2)
-    Owner: rofida
-    CSS file: Content/blog.css
-*@
+﻿@model IEnumerable<WebProgrammingPortfolio.Models.BlogPost>
 
-<h2>All Posts</h2>
-<p>This page is under construction.</p>
+<h2>Blog: All Published Posts (@Model.Count())</h2>
+
+@if (!Model.Any())
+{
+    <p>No published posts yet.</p>
+}
+else
+{
+    foreach (var post in Model)
+    {
+        <div class="blog-card">
+            <h3 class="blog-title">@post.Title</h3>
+            <p class="blog-meta">@post.PublishedOn.ToString("dd MMM yyyy") &middot; @post.Author</p>
+            <p class="blog-content">@post.Content</p>
+        </div>
+        <p class="blog-comments-link">@Html.ActionLink("Comments", "Show_Comments", "Home", new { id = post.Id }, null)</p>
+    }
+}
+
+<p class="blog-footer-links">
+    @Html.ActionLink("Recent Posts", "Blog", "Home") |
+    @Html.ActionLink("Back to Main", "Index", "Home")
+</p>
