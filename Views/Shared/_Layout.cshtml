@@ -1,56 +1,46 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8" />
-    <title>Web Programming Portfolio</title>
-    @Styles.Render("~/Content/css")
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Web Programming</title>
+    <link rel="stylesheet" href="~/Content/Site.css" asp-append-version="true" />
 </head>
 <body>
 
-    <!-- ===== HEADER ===== -->
-    <div id="header">
-        <div id="flags">
-            <img src="~/assets/images/Eng.png" alt="English" title="English" class="flag" />
-            <span class="flag-line"></span>
-            <img src="~/assets/images/Tur.png" alt="Türkçe" title="Türkçe" class="flag" />
-        </div>
+    <!-- Top Header -->
+    <header class="top-header">
+        <h1>WEB PROGRAMMING</h1>
+        <h2>ISTANBUL KÜLTÜR UNIVERSITY</h2>
+    </header>
 
-        <img src="~/assets/images/header_rightside.jpg" alt="Laptop" id="header-right" />
+    <!-- Main Wrapper for Sidebar and Content -->
+    <div class="main-container">
+        
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <ul>
+                <li><a href="/">Main</a></li>
+                <li><a href="/Home/About">About</a></li>
+                <li><a href="/Home/Contact">Contact</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">IKU CATS</a></li>
+            </ul>
+        </aside>
 
-        <h1 id="site-title">WEB PROGRAMMING</h1>
-        <h2 id="site-subtitle">ISTANBUL KÜLTÜR UNIVERSITY</h2>
+        <!-- Center Content -->
+        <main class="content-area">
+            @RenderBody()
+        </main>
+
     </div>
 
-    <!-- ===== NAVIGATION ===== -->
-    <div id="nav">
-        <ul>
-            <li><a href="@Url.Action("Index", "Home")"><img src="~/assets/images/home.jpg" alt="" class="nav-icon" /><span>Main</span></a></li>
-            <li><a href="@Url.Action("About", "Home")"><img src="~/assets/images/about.png" alt="" class="nav-icon" /><span>About</span></a></li>
-            <li><a href="@Url.Action("Contact", "Home")"><img src="~/assets/images/contact.png" alt="" class="nav-icon" /><span>Contact</span></a></li>
-            <li><a href="@Url.Action("Blog", "Home")"><img src="~/assets/images/blog.jpg" alt="" class="nav-icon" /><span>Blog</span></a></li>
-        </ul>
-        <hr />
-        <ul>
-            <li><a href="@Url.Action("AdminPanel", "Home")"><img src="~/assets/images/dashboard.jpg" alt="" class="nav-icon" /><span>Dashboard</span></a></li>
-        </ul>
-        <hr />
-        <ul>
-            <li><a href="https://cats.iku.edu.tr" target="_blank"><img src="~/assets/images/cats.png" alt="" class="nav-icon" /><span>IKU CATS</span></a></li>
-        </ul>
-    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Last Update: 16/11/2026 - 18:00 GMT</p>
+        <p>Copyright &copy; 2026</p>
+    </footer>
 
-    <!-- ===== CONTENT (each page is placed here) ===== -->
-    <div id="content">
-        @RenderBody()
-    </div>
-
-    <!-- ===== FOOTER ===== -->
-    <div id="footer">
-        Last Update: 10/11/2026 - 18:00 GMT<br />
-        Copyright &copy; 2026
-    </div>
-
-    @Scripts.Render("~/bundles/jquery")
-    @RenderSection("scripts", required: false)
 </body>
 </html>
