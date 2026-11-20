@@ -1,8 +1,51 @@
-﻿/* =========================================================
-   contact.css  -  CONTACT PAGE (Views/Home/Contact.cshtml)
-   Owner: Alla
-   Tip: the blue -> green button is already ready in Site.css:
-        just give your button class="btn"
-   ========================================================= */
-body {
+﻿.contact-container {
+    max-width: 650px;
+    margin: 30px auto;
+    font-family: Arial, sans-serif;
+}
+
+    .contact-container h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .contact-container label {
+        display: block;
+        font-weight: bold;
+        margin: 12px 0 5px;
+    }
+
+    .contact-container input,
+    .contact-container textarea {
+        width: 100%;
+        padding: 9px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        box-sizing: border-box;
+    }
+
+    .contact-container textarea {
+        height: 110px;
+    }
+
+.send-button {
+    background-color: blue;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: background-color 0.5s;
+}
+
+    .send-button:hover {
+        background-color: green;
+    }
+
+.success-box {
+    background-color: #e8f0ec;
+    border-radius: 5px;
+    padding: 10px;
 }
