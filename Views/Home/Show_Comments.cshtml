@@ -1,8 +1,60 @@
-﻿@*
-    BLOG - comments of one post  (Assignment 2)
-    Owner: rofida
-    CSS file: Content/blog.css
-*@
+﻿@model IEnumerable<WebProgrammingPortfolio.Models.Comment>
 
-<h2>Comments</h2>
-<p>This page is under construction.</p>
+@{
+    var post = (WebProgrammingPortfolio.Models.BlogPost)ViewBag.Post;
+    var error = TempData["CommentError"] as string;
+}
+
+<h2>Post ID: @post.Id</h2>
+
+<h3>All Comments:</h3>
+
+@if (!post.CommentAllowed)
+{
+    <p class="comment-closed">Comments are closed by author.</p>
+}
+else
+{
+    if (!Model.Any())
+    {
+        <p>No comments yet.</p>
+    }
+    else
+    {
+        <p>@Model.Count() comments:</p>
+        foreach (var c in Model)
+        {
+            <div class="comment-item">
+                <p class="comment-meta"><strong>@c.AuthorName</strong> &middot; @c.CreatedOn.ToString("dd MMM yyyy HH:mm")</p>
+                <p class="comment-text">@c.Text</p>
+            </div>
+        }
+    }
+
+    <h3>Add a comment:</h3>
+
+    if (!string.IsNullOrEmpty(error))
+    {
+        <p class="comment-error">@error</p>
+    }
+
+    using (Html.BeginForm("Show_Comments", "Home", new { id = post.Id }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <div class="comment-form">
+            <label for="AuthorName"><strong>Author Name</strong></label>
+            <input type="text" id="AuthorName" name="AuthorName" />
+
+            <label for="Text"><strong>Text</strong></label>
+            <textarea id="Text" name="Text" rows="4"></textarea>
+
+            <button type="submit" class="btn">Create</button>
+        </div>
+    }
+}
+
+<p class="blog-footer-links">
+    @Html.ActionLink("All Posts", "Blog_All", "Home") |
+    @Html.ActionLink("Recent Posts", "Blog", "Home") |
+    @Html.ActionLink("Back to Main", "Index", "Home")
+</p>
