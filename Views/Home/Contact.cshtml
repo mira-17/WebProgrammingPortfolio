@@ -4,80 +4,52 @@
     ViewBag.Title = "Contact";
 }
 
-<style>
-    .contact-container {
-        max-width: 650px;
-        margin: 30px auto;
-        font-family: Arial, sans-serif;
-    }
-
-        .contact-container h2 {
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .contact-container label {
-            display: block;
-            font-weight: bold;
-            margin: 12px 0 5px;
-        }
-
-        .contact-container input,
-        .contact-container textarea {
-            width: 100%;
-            padding: 9px;
-            border: 1px solid #ddd;
-            border-radius: 3px;
-            box-sizing: border-box;
-        }
-
-        .contact-container textarea {
-            height: 110px;
-        }
-
-    .send-button {
-        background: blue;
-        color: white;
-        border: none;
-        padding: 10px 16px;
-        border-radius: 5px;
-        margin-top: 12px;
-        cursor: pointer;
-    }
-</style>
-
 <div class="contact-container">
 
     <h2>Contact</h2>
 
-    <p>Send a message and we will get back to you.</p>
-
     @if (ViewBag.SuccessMessage != null)
     {
-        <p style="color:green">
-            @ViewBag.SuccessMessage
-        </p>
+        <p class="success-box">@ViewBag.SuccessMessage</p>
     }
-
-    @using (Html.BeginForm("Contact", "Home", FormMethod.Post))
+    else
     {
-        @Html.AntiForgeryToken()
+        <p>Send a message and we will get back to you.</p>
 
-        <label>Name</label>
-        @Html.TextBoxFor(m => m.Name)
+        using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { onsubmit = "return validateContact();" }))
+        {
+            @Html.AntiForgeryToken()
 
-        <label>E-mail</label>
-        @Html.TextBoxFor(m => m.Email)
+            <label>Name</label>
+            @Html.TextBoxFor(m => m.Name)
 
-        <label>Subject (optional)</label>
-        @Html.TextBoxFor(m => m.Subject)
+            <label>E-mail</label>
+            @Html.TextBoxFor(m => m.Email)
 
-        <label>Message</label>
-        @Html.TextAreaFor(m => m.Message)
+            <label>Subject (optional)</label>
+            @Html.TextBoxFor(m => m.Subject)
 
-        <button type="submit" class="send-button">
-            Send message
-        </button>
+            <label>Message</label>
+            @Html.TextAreaFor(m => m.Message)
+
+            <button type="submit" class="send-button">
+                Send message
+            </button>
+        }
     }
 
 </div>
+
+<script>
+    function validateContact() {
+        var name = document.getElementById("Name").value;
+        var email = document.getElementById("Email").value;
+        var message = document.getElementById("Message").value;
+
+        if (name == "" || email == "" || message == "") {
+            alert("Enter All Required Fields");
+            return false;
+        }
+        return true;
+    }
+</script>

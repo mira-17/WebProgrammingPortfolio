@@ -1,6 +1,43 @@
-﻿/* =========================================================
-   about.css  -  ABOUT PAGE (Views/Home/About.cshtml)
-   Owner: hoda
-   ========================================================= */
-body {
+﻿.group-title {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.profile-card {
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    background-color: #fff;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 1px 3px #bbbbbb;
+}
+
+.leader-card {
+    width: 460px;
+    margin: 0 auto 10px auto;
+}
+
+    .leader-card .profile-img {
+        width: 300px;
+        height: 300px;
+    }
+
+.team-grid {
+    display: grid;
+    grid-template-columns: 225px 225px;
+    gap: 10px;
+    justify-content: center;
+}
+
+.profile-img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+.profile-name {
+    font-weight: normal;
+    font-size: 12px;
+    margin: 0;
 }
