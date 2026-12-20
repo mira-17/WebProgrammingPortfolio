@@ -16,12 +16,6 @@ This is a team website built with ASP.NET MVC 5 for the COM5005 Web Programming 
 - Entity Framework, with a database that is created and filled with sample posts and comments on first run
 - Razor views, HTML, CSS and JavaScript
 
-## My part
-
-I set up the project and the shared layout, built the data models and the database, made the admin panel, and wrote the posts and comments controllers and their pages.
-
-The other pages were built by my teammates Yomna (home page), Huda (about page), Alla (contact page) and Rofida (blog pages).
-
 ## Running it locally
 
 1. Open the solution in Visual Studio 2022. You need the "ASP.NET and web development" workload.
